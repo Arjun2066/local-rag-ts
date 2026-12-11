@@ -71,23 +71,26 @@ is accurate, not just private.
 | Deploy | Vercel (API + static frontend) |
 
 ---
-
 ## Architecture
-┌────────────┐ upload ┌─────────────────────────────────┐
-│ React UI │ ──────────────► │ Hono API (TypeScript) │
-│ (Vite) │ ◄────────────── │ │
-└────────────┘ answer+cites │ ingest → chunk → embed │
-│ │ │ │ │
-│ ▼ ▼ ▼ │
-│ SQLite Ollama ChromaDB │
-│ (metadata) (LLM + (vectors) │
-│ embed) │
-│ │
-│ query → retrieve → sanitize │
-│ → generate → cite │
-└─────────────────────────────────┘
-
-text
+```text
+┌───────────────────┐                            ┌──────────────────────────────────────────┐
+│     React UI      │ ─────── Upload Doc ──────► │          Hono API (TypeScript)           │
+│    (Vite + TS)    │ ◄──── Answer + Cites ───── │                                          │
+└───────────────────┘                            │  [Ingest]  parse ──► chunk ──► embed     │
+                                                 │              │                   │       │
+                                                 │              ▼                   ▼       │
+                                                 │           SQLite              ChromaDB   │
+                                                 │         (metadata)           (vectors)   │
+                                                 │                                  ▲       │
+                                                 │  [Query]   retrieve ──► sanitize ┘       │
+                                                 │               │                          │
+                                                 │               ▼                          │
+                                                 │         Ollama (LLM + Embed)             │
+                                                 │               │                          │
+                                                 │               ▼                          │
+                                                 │        generate ──► cite                 │
+                                                 └──────────────────────────────────────────┘
+```
 
 ---
 
