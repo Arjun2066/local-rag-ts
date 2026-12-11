@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/rag.jpg" alt="Local RAG Assistant — Zero Data Leakage" width="100%" />
+  <img src="rag.jpg" alt="Local RAG Assistant — Zero Data Leakage" width="100%" />
 </p>
 
 <p align="center">
