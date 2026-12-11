@@ -4,13 +4,19 @@ import { serve } from '@hono/node-server'
 const app = new Hono()
 
 app.get('/', (c) => {
-  return c.text('Hello Hono! It works!')
+  return c.text('Hello Hono! The server is running perfectly.')
 })
 
-// This tells it to run locally on your computer
-serve({
-  fetch: app.fetch,
-  port: 3000
-}, (info) => {
-  console.log(`Server is running on http://localhost:${info.port}`)
-})
+// 1. Vercel looks for this default export to deploy your API
+export default app
+
+// 2. This block ONLY runs on your local laptop so you can test it
+if (process.env.NODE_ENV !== 'production') {
+  const port = 3000
+  serve({
+    fetch: app.fetch,
+    port
+  }, (info) => {
+    console.log(`\n🚀 Server is running on http://localhost:${info.port}\n`)
+  })
+}
